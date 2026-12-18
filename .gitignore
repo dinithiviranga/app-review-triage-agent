@@ -1,15 +1,20 @@
-cat > .gitignore <<'EOF'
+# Python
 __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
 .ruff_cache/
 dist/
+
+# Secrets
 .env
+
+# Local data (never commit raw reviews)
 data/raw/
 data/cache/
 data/traces/
+
+# OS / editor
 .DS_Store
 .vscode/
 .idea/
-EOF
