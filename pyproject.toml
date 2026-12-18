@@ -1,7 +1,7 @@
 [project]
 name = "app-review-triage-agent"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.0.1"
+description = "AI agent that triages mobile app store reviews into actionable issues."
 readme = "README.md"
 authors = [
     { name = "Dinithi De Silva", email = "dinithiviranga@users.noreply.github.com" }
@@ -18,14 +18,27 @@ dependencies = [
 ]
 
 [project.scripts]
-app-review-triage-agent = "app_review_triage_agent:main"
+triage = "review_triage:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "review_triage"
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
